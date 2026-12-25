@@ -1,5 +1,7 @@
 # Working with CSV Files - Day 15
 
+> These snippets assume a terminal or notebook at the repository root. Put the original CSV files in `datasets/`; see [the dataset inventory](../../datasets/README.md).
+
 ## Import Library
 
 ```python
@@ -9,7 +11,7 @@ import pandas as pd
 ## Opening a Local CSV File
 
 ```python
-df = pd.read_csv('aug_train.csv')
+df = pd.read_csv('datasets/aug_train.csv')
 df
 ```
 
@@ -34,7 +36,7 @@ print(df.head())
 Used to specify the delimiter in the CSV file. For example, using tab separator:
 
 ```python
-pd.read_csv('movie_titles_metadata.tsv', sep='\t', names=['sno', 'name', 'release_year', 'ratings', 'votes', 'generes'])
+pd.read_csv('datasets/movie_titles_metadata.tsv', sep='\t', names=['sno', 'name', 'release_year', 'ratings', 'votes', 'generes'])
 ```
 
 ## Index_col Parameter
@@ -42,7 +44,7 @@ pd.read_csv('movie_titles_metadata.tsv', sep='\t', names=['sno', 'name', 'releas
 Specify which column to use as the index:
 
 ```python
-pd.read_csv('aug_train.csv', index_col='enrollee_id')
+pd.read_csv('datasets/aug_train.csv', index_col='enrollee_id')
 ```
 
 ## Header Parameter
@@ -50,7 +52,7 @@ pd.read_csv('aug_train.csv', index_col='enrollee_id')
 Specify which row to use as column headers (0-indexed):
 
 ```python
-pd.read_csv('aug_train.csv', header=1)
+pd.read_csv('datasets/aug_train.csv', header=1)
 ```
 
 ## Usecols Parameter
@@ -58,7 +60,7 @@ pd.read_csv('aug_train.csv', header=1)
 Select only specific columns to read:
 
 ```python
-pd.read_csv('aug_train.csv', usecols=['enrollee_id', 'city', 'gender', 'education_level'])
+pd.read_csv('datasets/aug_train.csv', usecols=['enrollee_id', 'city', 'gender', 'education_level'])
 ```
 
 ## Squeeze Parameter
@@ -66,7 +68,7 @@ pd.read_csv('aug_train.csv', usecols=['enrollee_id', 'city', 'gender', 'educatio
 Convert a single column DataFrame into a Series:
 
 ```python
-gender = pd.read_csv('aug_train.csv', usecols=['gender']).squeeze()
+gender = pd.read_csv('datasets/aug_train.csv', usecols=['gender']).squeeze()
 gender
 ```
 
@@ -75,7 +77,7 @@ gender
 Skip specific rows during reading:
 
 ```python
-pd.read_csv('aug_train.csv', skiprows=[0, 5])
+pd.read_csv('datasets/aug_train.csv', skiprows=[0, 5])
 ```
 
 ## Encoding Parameter
@@ -83,7 +85,7 @@ pd.read_csv('aug_train.csv', skiprows=[0, 5])
 Specify the file encoding (useful for non-ASCII characters):
 
 ```python
-pd.read_csv('zomato.csv', encoding='latin-1')
+pd.read_csv('datasets/zomato.csv', encoding='latin-1')
 ```
 
 ## Skip Bad Lines
@@ -91,7 +93,7 @@ pd.read_csv('zomato.csv', encoding='latin-1')
 Handle malformed rows in the CSV file:
 
 ```python
-pd.read_csv('BX-Books.csv', sep=';', encoding='latin-1', on_bad_lines='skip')
+pd.read_csv('datasets/BX-Books.csv', sep=';', encoding='latin-1', on_bad_lines='skip')
 ```
 
 **Note:** `on_bad_lines='skip'` ignores malformed rows. Other valid values:
@@ -104,10 +106,10 @@ pd.read_csv('BX-Books.csv', sep=';', encoding='latin-1', on_bad_lines='skip')
 Specify data types for columns:
 
 ```python
-pd.read_csv('aug_train.csv', dtype={'target': int})
+pd.read_csv('datasets/aug_train.csv', dtype={'target': int})
 
 # Verify data types
-pd.read_csv('aug_train.csv', dtype={'target': int}).info()
+pd.read_csv('datasets/aug_train.csv', dtype={'target': int}).info()
 ```
 
 ## Handling Dates
@@ -116,10 +118,10 @@ Parse date columns using `parse_dates`:
 
 ```python
 # Without parsing dates
-pd.read_csv('IPL.csv').info()
+pd.read_csv('datasets/IPL.csv').info()
 
 # With parsing dates
-pd.read_csv('IPL.csv', parse_dates=['date']).info()
+pd.read_csv('datasets/IPL.csv', parse_dates=['date']).info()
 ```
 
 ## Converters
@@ -134,7 +136,7 @@ def rename(name):
         return name
 
 # Apply the converter function
-pd.read_csv('IPL.csv', converters={'bowling_team': rename})
+pd.read_csv('datasets/IPL.csv', converters={'bowling_team': rename})
 ```
 
 ## na_values Parameter
@@ -142,7 +144,7 @@ pd.read_csv('IPL.csv', converters={'bowling_team': rename})
 Specify which values should be treated as NaN/missing:
 
 ```python
-pd.read_csv('aug_train.csv', na_values=['Male'])
+pd.read_csv('datasets/aug_train.csv', na_values=['Male'])
 ```
 
 ## Loading Large Datasets in Chunks
@@ -150,7 +152,7 @@ pd.read_csv('aug_train.csv', na_values=['Male'])
 Read huge CSV files in smaller chunks to manage memory:
 
 ```python
-dfs = pd.read_csv('aug_train.csv', chunksize=5000)
+dfs = pd.read_csv('datasets/aug_train.csv', chunksize=5000)
 
 for chunks in dfs:
     print(chunks.shape)

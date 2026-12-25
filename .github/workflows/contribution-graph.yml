@@ -1,0 +1,52 @@
+name: Repository contribution graph
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "assets/contributions-light.svg"
+      - "assets/contributions-dark.svg"
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "5 18 * * *" # 00:05 Asia/Dhaka; refresh rolling dates
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: contribution-graph-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -v
+      - run: python3 scripts/contribution_graph.py
+
+  update:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: main
+      - run: python3 scripts/contribution_graph.py
+      - name: Publish updated graph only when changed
+        run: |
+          git add assets/contributions-light.svg assets/contributions-dark.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(graph): update repository activity"
+          git push origin HEAD:main

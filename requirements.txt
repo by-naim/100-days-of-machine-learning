@@ -1,0 +1,10 @@
+jupyterlab
+numpy
+pandas
+scikit-learn
+matplotlib
+seaborn
+requests
+flask
+# Optional: install mlxtend for decision-region plots; kagglehub for Kaggle downloads.
+# ydata-profiling is optional for the legacy Titanic profile and has separate version constraints.
