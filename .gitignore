@@ -8,3 +8,6 @@ __pycache__/
 .ipynb_checkpoints/
 # Local generated training artifacts
 reports/local-models/
+
+# Re-generated pipeline study artifacts (historical copies are archived)
+notebooks/05-feature-preprocessing/ml-pipeline/models/

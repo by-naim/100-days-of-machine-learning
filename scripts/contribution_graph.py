@@ -42,7 +42,7 @@ def eligible(sha: str, email: str, name: str, committer: str, subject: str,
              changed_paths: set[str]) -> bool:
     if (sha in EXCLUDED_SHAS or not owner_address(email)
             or "[bot]" in name.casefold() or "[bot]" in committer.casefold()
-            or subject.startswith("chore(graph):")):
+            or subject.startswith(("chore(graph):", "chore(assistant):"))):
         return False
     return bool(changed_paths - GENERATED_FILES)
 

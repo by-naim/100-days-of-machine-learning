@@ -14,6 +14,7 @@ Only `movie_titles_metadata.tsv` is currently tracked. The repository already ig
 | Social_Network_Ads.csv | Standard scaling | Supply original |
 | cars.csv | One-hot encoding | Supply original |
 | covid_toy.csv | ColumnTransformer | Supply original |
+| titanic.csv | Manual pipeline training draft (expects PassengerId, Name, Ticket, Cabin, Survived and the seven listed features) | Supply original file; see pipeline guide |
 | Titanic-Dataset.csv | Titanic preprocessing; Titanic profiling | Supply original |
 | Titanic (Kaggle) | Titanic univariate analysis | Existing notebook downloads [yasserh/titanic-dataset](https://www.kaggle.com/datasets/yasserh/titanic-dataset) |
 | Wine quality (Kaggle) | Wine quality loading | Existing notebook downloads [yasserh/wine-quality-dataset](https://www.kaggle.com/datasets/yasserh/wine-quality-dataset) |

@@ -12,7 +12,7 @@ All 20 original .ipynb entries are accounted for. 18 were genuine notebook JSON 
 | `Basic ML/eda.ipynb` | [notebooks/04-exploratory-data-analysis/ipl_exploratory_analysis.ipynb](../notebooks/04-exploratory-data-analysis/ipl_exploratory_analysis.ipynb) |
 | `Linear-Regression/Linear-Regression.ipynb` | [notebooks/04-exploratory-data-analysis/titanic_preprocessing_draft.ipynb](../notebooks/04-exploratory-data-analysis/titanic_preprocessing_draft.ipynb) |
 | `Regression/regression.ipynb` | [notebooks/07-regression/linear_and_ridge_regression_diabetes.ipynb](../notebooks/07-regression/linear_and_ridge_regression_diabetes.ipynb) |
-| `day25.ipynb` | [notebooks/05-feature-preprocessing/wine_quality_dataset_loading.ipynb](../notebooks/05-feature-preprocessing/wine_quality_dataset_loading.ipynb) |
+| `day25.ipynb` | [notebooks/03-data-loading/wine_quality_dataset_loading.ipynb](../notebooks/03-data-loading/wine_quality_dataset_loading.ipynb) |
 | `day_2.ipynb` | [notebooks/06-classification/placement_logistic_regression.ipynb](../notebooks/06-classification/placement_logistic_regression.ipynb) |
 | `day_24.ipynb` | [notebooks/05-feature-preprocessing/standard_scaling.ipynb](../notebooks/05-feature-preprocessing/standard_scaling.ipynb) |
 | `day_27.ipynb` | [notebooks/05-feature-preprocessing/one_hot_encoding.ipynb](../notebooks/05-feature-preprocessing/one_hot_encoding.ipynb) |
@@ -24,3 +24,13 @@ All 20 original .ipynb entries are accounted for. 18 were genuine notebook JSON 
 | `titanic_dataset.ipynb` | [notebooks/04-exploratory-data-analysis/titanic_univariate_analysis.ipynb](../notebooks/04-exploratory-data-analysis/titanic_univariate_analysis.ipynb) |
 | `titanicdataset_day22.ipynb` | [notebooks/04-exploratory-data-analysis/titanic_profiling.ipynb](../notebooks/04-exploratory-data-analysis/titanic_profiling.ipynb) |
 | `working_with_csv.ipynb` | [notebooks/03-data-loading/working_with_csv.ipynb](../notebooks/03-data-loading/working_with_csv.ipynb) |
+
+## Later additions (December 25, 2026)
+
+| Original | Current |
+|---|---|
+| `ML_Pipeline/pipeline.ipynb` | [Manual preprocessing training draft](../notebooks/05-feature-preprocessing/ml-pipeline/manual_preprocessing_training_draft.ipynb) |
+| `ML_Pipeline/pred_without_pipeline.ipynb` | [Manual prediction draft](../notebooks/05-feature-preprocessing/ml-pipeline/manual_prediction_draft.ipynb) |
+| `ML_Pipeline/models/*.pkl` | [Archived artifacts](../archive/ml-pipeline-models/README.md) |
+
+The two notebook files, including all outputs, and all three historical pickle files were preserved byte-for-byte. The wine notebook is now in Data Loading, as it only downloads and reads a dataset.
