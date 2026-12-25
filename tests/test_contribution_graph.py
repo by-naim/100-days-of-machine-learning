@@ -18,6 +18,7 @@ class ContributionGraphTests(unittest.TestCase):
         self.assertTrue(graph.eligible("a", self.email, "Naim", "Naim", "Study", {"lesson.ipynb"}))
         self.assertFalse(graph.eligible("a", self.email, "Naim", "github-actions[bot]", "Study", {"lesson.ipynb"}))
         self.assertFalse(graph.eligible("a", self.email, "Naim", "Naim", "chore(graph): update", {"README.md"}))
+        self.assertFalse(graph.eligible("a", self.email, "Naim", "Naim", "chore(assistant): organize pipeline drafts", {"lesson.ipynb"}))
         self.assertFalse(graph.eligible("a", self.email, "Naim", "Naim", "update", graph.GENERATED_FILES))
         self.assertFalse(graph.eligible(next(iter(graph.EXCLUDED_SHAS)), self.email, "Naim", "Naim", "update", {"README.md"}))
 
