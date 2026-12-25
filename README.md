@@ -2,6 +2,15 @@
 
 Personal machine-learning study notes, Jupyter notebooks, and practical experiments inspired by CampusX's 100 Days of ML. The folders follow a concept-based sequence instead of scattered day numbers.
 
+## Repository contribution activity
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/contributions-dark.svg">
+  <img alt="365-day contribution graph for this repository only, with green shades showing daily commit counts" src="assets/contributions-light.svg">
+</picture>
+
+The graph counts owner-attributed non-merge commits reachable from `main` during the latest 365 days in Asia/Dhaka. Other repositories, graph-maintenance commits and bot-only contributions are not counted. Shade levels: 0, 1, 2–3, 4–5, 6+ commits per day. It updates after pushes to `main` and daily via GitHub Actions. Git author attribution is not proof of manual authorship; the known assistant organization commit is explicitly excluded.
+
 ## Learning notebook index
 
 | Section | Topics |
